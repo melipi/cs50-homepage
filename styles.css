@@ -1,0 +1,73 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.container {
+    max-width: 42em;
+}
+
+/* Soft blurry gradients */
+body {
+    background:
+        radial-gradient(circle at 40% 60%, rgba(114, 9, 183, .20), transparent 40%), /* Purple */
+        radial-gradient(circle at 10% 50%, rgba(247, 37, 133, .15), transparent 40%), /* Bright Pink */
+        radial-gradient(circle at 33% 50%, rgba(58, 12, 163, .10), transparent 20%), /* Indigo */
+        radial-gradient(circle at 65% 60%, rgba(67, 97, 238, .15), transparent 40%), /* Blue */
+        radial-gradient(circle at 90% 50%, rgba(76, 201, 240, .15), transparent 50%); /* Sky Blue */
+}
+
+a {
+    color: black;
+}
+
+a:hover {
+    color: rgba(114, 9, 183, 1);
+}
+
+/* Underline styles - details of technique here: https://nickymeuleman.netlify.app/blog/css-animated-wrapping-underline */
+/* I added a fix to the background sizes: 101% avoids a white line from showing up */
+
+.hero-text a {
+    text-decoration: none;
+  background:
+    linear-gradient(to right, rgba(114, 9, 183, 1), rgba(114, 9, 183, 1)),
+    linear-gradient(to right, rgba(247, 37, 133, 1), rgba(58, 12, 163, 1), rgba(67, 97, 238, 1), rgba(114, 9, 183, 1));
+  background-size: 101% 0.1em, 0 0.1em;
+  background-position: 100% 100%, 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 400ms;
+}
+
+a:hover,
+a:focus {
+  background-size: 0 0.1em, 101% 0.1em;
+}
+
+.logo a {
+    text-decoration: none;
+}
+
+.logo a:hover {
+    color: black;
+}
+
+/* Container height for carousel items */
+.carousel-item {
+    height: 550px;
+}
+
+/* https://stackoverflow.com/a/62698859 */
+img {
+  max-height: 550px !important;
+  min-width: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+.badge {
+    background: #6a4c93;
+    padding: .25rem .5rem;
+}
